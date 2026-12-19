@@ -15,3 +15,16 @@ X_train, X_test, y_train, y_test = train_test_split(
 
 print("Training set:", X_train.shape, y_train.shape)
 print("Testing set:", X_test.shape, y_test.shape)
+
+# Step 6: Build and Train the Model (Logistic Regression)
+model = LogisticRegression(solver="liblinear", max_iter=200)
+model.fit(X_train, y_train)
+y_pred = model.predict(X_test)
+
+# Step 7: Evaluate the Model
+accuracy = accuracy_score(y_test, y_pred)
+print("Model accuracy:", accuracy)
+
+train_accuracy = model.score(X_train, y_train)
+print("Training accuracy:", train_accuracy)
+print("Testing accuracy:", accuracy)
