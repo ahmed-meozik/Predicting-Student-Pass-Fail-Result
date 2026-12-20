@@ -1,30 +1,34 @@
+# Student Classification AI Project
 
-X = df.drop(["Student_ID", "Final_Result"], axis=1).copy()
-X["Has_Tutor"] = X["Has_Tutor"].map({"Yes": 1, "No": 0})
-y = df["Final_Result"]
+Predicting whether a student will Pass or Fail using Logistic Regression.
 
-print("X shape:", X.shape)
-print("y shape:", y.shape)
+Badr University in Assiut, School of Artificial Intelligence and Data Management.
 
+## About the Project
 
-from sklearn.model_selection import train_test_split
+We used student data (study hours, attendance, assignments, and more) to predict the final result of a student: Pass or Fail.
 
-X_train, X_test, y_train, y_test = train_test_split(
-    X, y, test_size=0.3, random_state=42
-)
+## Dataset
 
-print("Training set:", X_train.shape, y_train.shape)
-print("Testing set:", X_test.shape, y_test.shape)
+- 500 students and 8 columns
+- File: Student_Classification_Dataset_500.csv
 
+## Model and Results
 
-model = LogisticRegression(solver="liblinear", max_iter=200)
-model.fit(X_train, y_train)
-y_pred = model.predict(X_test)
+- Model: Logistic Regression
+- Data split: 70% training and 30% testing
+- Training accuracy: 88.3%
+- Testing accuracy: 88%
 
+## Files
 
-accuracy = accuracy_score(y_test, y_pred)
-print("Model accuracy:", accuracy)
+- The notebook with the full code and outputs
+- The project report
 
-train_accuracy = model.score(X_train, y_train)
-print("Training accuracy:", train_accuracy)
-print("Testing accuracy:", accuracy)
+## Team Members
+
+- Abanoub Ashraf
+- Ahmed Abdelrahman
+- Abanoub Adel
+- Ahmed Adly
+- Ahmed Gamal
